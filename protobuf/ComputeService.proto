@@ -1,0 +1,16 @@
+import "Common.proto";
+
+service ComputeService {
+  rpc SubmitJob(JobSubmissionRequest) returns (JobSubmissionResponse);
+}
+
+message JobSubmissionRequest {
+  optional InputSource inputSource = 1;
+  optional OutputDestination outputDestination = 2;
+  optional Delimiters delimiters = 3;
+}
+
+message JobSubmissionResponse {
+  optional ResponseCode responseCode = 1;
+  optional string response = 2;
+}
