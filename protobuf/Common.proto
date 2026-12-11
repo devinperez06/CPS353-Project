@@ -1,3 +1,5 @@
+package network;
+
 message InputSource {
   optional string filePath = 1;
 }
