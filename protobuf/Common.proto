@@ -1,0 +1,24 @@
+package network;
+
+message InputSource {
+  optional string filePath = 1;
+}
+
+message OutputDestination {
+  optional string filePath = 1;
+}
+
+message Delimiters {
+  optional string char = 1;
+}
+
+enum ResponseCode {
+  SUCCESS = 0;
+  FAILURE = 1;
+  INVALID_ARGUMENT = 2;
+  DIRECTORY_NOT_FOUND = 3;
+  INVALID_DIRECTORY = 4;
+  FILE_DOESNT_EXIST = 5;
+  IO_ERROR = 6;
+  INTERNAL_ERROR = 7;
+}

@@ -1,0 +1,36 @@
+package network;
+
+import "Common.proto";
+
+service DatastoreService {
+  rpc WriteJob(WriteJobRequest) returns (WriteJobResponse);
+  rpc ReadJob(Job) returns (ReadJobResponse);
+}
+
+message WriteJobRequest {
+  optional OutputValue outputValue = 1;
+  optional Job job = 2;
+}
+
+message OutputValue {
+  repeated int32 output = 1;
+}
+
+message Job {
+  optional InputSource inputSource = 1;
+  optional OutputDestination outputDestination = 2;
+  optional Delimiters delimiters = 3;
+}
+
+message WriteJobResponse {
+  optional ResponseCode responseCode = 1;
+}
+
+message ReadJobResponse {
+  optional ResponseCode responseCode = 1;
+  optional InputValue inputValue = 2;
+}
+
+message InputValue {
+  repeated int32 output = 1;
+}
