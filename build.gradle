@@ -37,6 +37,10 @@ sourceSets {
     }
 }
 
+tasks.named('compileJava') {
+    dependsOn tasks.named('generateProto')
+}
+
 //test {
 //    filter {
 //        excludeTestsMatching "project.implementations.*"
